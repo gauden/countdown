@@ -65,7 +65,9 @@ Snippet contract:
 
 ## 6) GitHub Actions deploy contract
 - Trigger: push to `main`
-- Runner: self-hosted
+- Runner: GitHub-hosted (the repository is public, so no self-hosted runner is used)
+- Network: the job joins the tailnet with `tailscale/github-action` as an ephemeral `tag:ci` node, then reaches the server over SSH as a dedicated deploy user
+- Secrets: `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`, `DEPLOY_HOST` (tailnet address), `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`
 - Script: `ops/deploy/deploy_countdown.sh`
 - Deploy behavior:
   - writes `${DEPLOY_ROOT}/releases/<timestamp>-<sha12>`
