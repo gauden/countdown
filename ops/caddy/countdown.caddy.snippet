@@ -1,4 +1,4 @@
-countdown.gaudengalea.com {
+countdown.gauden.net {
     root * /srv/www/countdown/current
     encode zstd gzip
     file_server
@@ -11,4 +11,8 @@ countdown.gaudengalea.com {
         }
         format json
     }
+}
+
+countdown.gaudengalea.com {
+    redir https://countdown.gauden.net{uri} permanent
 }
